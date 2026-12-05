@@ -31,7 +31,6 @@
         .section-card h3 { color: #0f172a; font-size: 22px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #eff6ff; padding-bottom: 10px; }
         .section-card p { color: #475569; line-height: 1.7; margin-bottom: 15px; }
 
-        /* Grille des missions */
         /* Conteneur accordéon */
         .accordion-list { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
         
@@ -94,9 +93,8 @@
         
         /* Contenu déplié */
         .accordion-body {
-            padding: 0 22px 20px 22px;
+            padding: 15px 22px 20px 22px;
             border-top: 1px solid #eff6ff;
-            padding-top: 15px;
         }
         
         .accordion-body ul {
@@ -115,12 +113,11 @@
         .skills-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
         .tag { background: #eff6ff; color: #2563eb; padding: 7px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 600; }
 
-        /* Encart lien vers le projet détaillé */
-        .project-cta { background: #0f172a; color: white; border-radius: 12px; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-        .project-cta h3 { margin: 0 0 6px 0; font-size: 20px; color: white; }
-        .project-cta p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
-        .btn-cta { background: #2563eb; color: white; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 14.5px; transition: background 0.3s ease; white-space: nowrap; }
-        .btn-cta:hover { background: #1d4ed8; }
+        /* Adaptation mobile */
+        @media (max-width: 600px) {
+            .role-banner, .section-card { padding: 25px 20px; }
+            .mission-accordion summary { padding: 15px 16px; font-size: 15px; }
+        }
     </style>
 </head>
 <body>
@@ -143,40 +140,58 @@
         <section class="role-banner">
             <span class="badge-company">Safran Additive Manufacturing Campus</span>
             <h2>Alternant Technicien Mesures Physiques</h2>
-            <p class="role-meta">Le Haillan (33) · Service Maintenance </p>
+            <p class="role-meta">Le Haillan (33) · Service Maintenance</p>
             <p class="role-summary">
                 Safran Additive Manufacturing Campus (SAMC) est un site dédié à la fabrication additive métallique 
-                pour les différents besoins du groupe Safran. Au sein du service Maintenance,  j'interviens sur la fiabilisation 
+                pour les différents besoins du groupe Safran. Au sein du service Maintenance, j'interviens sur la fiabilisation 
                 des équipements industriels, l'instrumentation de capteurs et l'automatisation des protocoles de contrôle et de mesure.
             </p>
         </section>
 
-        <!-- MISSIONS PRINCIPALES -->
+        <!-- MISSIONS PRINCIPALES (ACCORDÉON) -->
         <section class="section-card">
             <h3>Mes Missions en entreprise</h3>
-            <div class="missions-grid">
-                <div class="mission-item">
-                    <h4>Mise à jour des procédures de contrôle des machines de fabrication additive</h4>
-                    <p>Participation à la maintenance des machines de fabrication additive, mise à jour et 
-                        optimisation des procédures de contrôle.</p>
-                </div>
+            <div class="accordion-list">
 
-                <div class="mission-item">
-                    <h4>Création d'une box de mesure de paramètres environnmentaux</h4>
-                    <p>Développement et modernisation de la "Box PR", un système d’acquisition multi-capteurs sans fil 
-                        (température, hygrométrie, taux d’oxygène, proximité) destiné à la vérificartion des machines de 
-                        fabrication additive. J’ai conçu et fait évoluer l’application logicielle sous Python (avec Tkinter) avec 
-                        génération automatisée des rapports d’essais (PDF/Excel), afin de standardiser les protocoles de 
-                        maintenance et fiabiliser les contrôles métrologiques.  </p>
-                </div>
-                
-                <div class="mission-item">
-                    <h4>Recherche sur l'intégration de contrôle vibratoire</h4>
-                    <p>Conduite d’une étude de faisabilité sur l’analyse vibratoire appliquée aux machines de fabrication additive, 
-                        afin d’évaluer sa pertinence pour la détection d’anomalies et la maintenance préventive. 
-                        Réalisation de campagnes d’essais, acquisition et analyse des signatures vibratoires pour caractériser le 
-                        fonctionnement nominal des équipements et identifier les dérives. </p>
-                </div>
+                <details class="mission-accordion" name="missions" open>
+                    <summary>
+                        <span class="mission-num">01</span>
+                        <span>Mise à jour des procédures de contrôle des machines de fabrication additive</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Participation à la <strong>maintenance</strong> des machines de fabrication additive.</li>
+                            <li><strong>Mise à jour et optimisation</strong> des procédures de contrôle qualité et métrologique.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="mission-accordion" name="missions">
+                    <summary>
+                        <span class="mission-num">02</span>
+                        <span>Création d'une box de mesure de paramètres environnementaux (« Box PR »)</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Développement et modernisation de la <strong>Box PR</strong>, un système d'acquisition multi-capteurs sans fil (température, hygrométrie, taux d'oxygène, proximité) destiné à la vérification des machines de fabrication additive.</li>
+                            <li>Conception et évolution de l'application logicielle sous <strong>Python (Tkinter)</strong> avec génération automatisée des rapports d'essais (PDF / Excel), afin de standardiser les protocoles de maintenance et fiabiliser les contrôles métrologiques.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="mission-accordion" name="missions">
+                    <summary>
+                        <span class="mission-num">03</span>
+                        <span>Recherche sur l'intégration de contrôle vibratoire</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Conduite d'une <strong>étude de faisabilité</strong> sur l'analyse vibratoire appliquée aux machines de fabrication additive, afin d'évaluer sa pertinence pour la détection d'anomalies et la maintenance préventive.</li>
+                            <li>Réalisation de <strong>campagnes d'essais</strong>, acquisition et analyse des signatures vibratoires pour caractériser le fonctionnement nominal des équipements et identifier les dérives.</li>
+                        </ul>
+                    </div>
+                </details>
+
             </div>
         </section>
 
@@ -187,19 +202,20 @@
                 Évoluer dans un environnement aéronautique exigeant m'a appris à concilier la rigueur métrologique 
                 avec des contraintes industrielles concrètes : fiabilité des données, autonomie sur le terrain, 
                 respect strict de la confidentialité et travail en interface avec les équipes maintenance et ingénierie. 
-                Sur le plan humain, mon alternance m'a permis de découvir le monde l'entreprise et le fonctionnement d'un service. 
-                J'ai également pu développer mon travail en équipe ainsi que m'a communication technique.  
+                Sur le plan humain, mon alternance m'a permis de découvrir le monde de l'entreprise et le fonctionnement d'un service. 
+                J'ai également pu développer mon travail en équipe ainsi que ma communication technique.
             </p>
             <div class="skills-list">
                 <span class="tag">Fabrication Additive</span>
                 <span class="tag">Métrologie & Capteurs</span>
-                <span class="tag">programmation (Python)</span>
-                <span class="tag">Modélisation 3D (Catia)</span>
+                <span class="tag">Programmation (Python)</span>
+                <span class="tag">Modélisation 3D (CATIA)</span>
                 <span class="tag">Contrôle Vibratoire</span>
                 <span class="tag">Protocoles Qualité</span>
                 <span class="tag">Rigueur Aéronautique</span>
             </div>
         </section>
+
     </div>
 
 </body>
